@@ -31,3 +31,46 @@ B2B 간식 주문 서비스 '스낵'의 백엔트 레포지토리입니다.
 
 - [snack-backend](https://github.com/Boosters-team1/snack-BD)
 - [snack-frontend](https://github.com/Boosters-team1/snack-FD)
+
+snack-backend/
+├── prisma/
+│   └── schema.prisma
+│
+├── scripts/
+│   └── seed.ts                   ← 곧 작성
+│
+├── public/
+│   └── uploads/                  ← 상품 이미지
+│
+├── docs/                         
+│
+├── src/
+│   ├── main.ts
+│   ├── app.module.ts
+│   │
+│   ├── config/                   ← 환경 설정
+│   │
+│   ├── prisma/                   
+│   │   ├── prisma.module.ts
+│   │   └── prisma.service.ts
+│   │
+│   ├── common/                   
+│   │   ├── constants/
+│   │   ├── decorators/
+│   │   ├── exceptions/
+│   │   ├── filters/
+│   │   └── guards/
+│   │
+│   └── modules/                  
+│       ├── auth/
+│       ├── users/
+│       ├── categories/
+│       └── products/
+│
+├── test/
+├── .env                          
+├── .env.example                  
+├── .gitignore
+├── package.json
+├── tsconfig.json
+└── README.md
