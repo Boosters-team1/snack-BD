@@ -32,45 +32,49 @@ B2B 간식 주문 서비스 '스낵'의 백엔트 레포지토리입니다.
 - [snack-backend](https://github.com/Boosters-team1/snack-BD)
 - [snack-frontend](https://github.com/Boosters-team1/snack-FD)
 
+```
 snack-backend/
 ├── prisma/
-│   └── schema.prisma
+│   └── schema.prisma                # DB 스키마 (3개 모델: User, Category, Product)
 │
 ├── scripts/
-│   └── seed.ts                   ← 곧 작성
+│   └── seed.ts                      # 카테고리 시드 데이터
 │
 ├── public/
-│   └── uploads/                  ← 상품 이미지
+│   └── uploads/                     # 업로드된 상품 이미지 (gitignore 대상)
+│       └── .gitkeep
 │
-├── docs/                         
+├── docs/                            # ERD, API 명세서 등 프로젝트 문서
 │
 ├── src/
-│   ├── main.ts
-│   ├── app.module.ts
+│   ├── main.ts                      # 앱 진입점
+│   ├── app.module.ts                # 루트 모듈
 │   │
-│   ├── config/                   ← 환경 설정
+│   ├── config/                      # 환경 설정
 │   │
-│   ├── prisma/                   
+│   ├── prisma/                      # Prisma 서비스 공급
 │   │   ├── prisma.module.ts
 │   │   └── prisma.service.ts
 │   │
-│   ├── common/                   
-│   │   ├── constants/
-│   │   ├── decorators/
-│   │   ├── exceptions/
-│   │   ├── filters/
-│   │   └── guards/
+│   ├── common/                      # 공통 영역 (TypeScript 코드만)
+│   │   ├── constants/               # 매직 넘버, 상수
+│   │   ├── decorators/              # @CurrentUser() 등
+│   │   ├── exceptions/              # 커스텀 예외
+│   │   ├── filters/                 # 글로벌 에러 핸들러
+│   │   └── guards/                  # JwtAuthGuard 등
 │   │
-│   └── modules/                  
-│       ├── auth/
-│       ├── users/
-│       ├── categories/
-│       └── products/
+│   └── modules/                     # 도메인별 모듈
+│       ├── auth/                    # 회원가입, 로그인, JWT
+│       ├── users/                   # 프로필 조회/수정
+│       ├── categories/              # 카테고리 트리 조회
+│       └── products/                # 상품 CRUD (핵심)
 │
-├── test/
-├── .env                          
-├── .env.example                  
+├── test/                            # E2E 테스트
+├── .env                             # 환경변수 (절대 커밋 금지)
+├── .env.example
 ├── .gitignore
+├── nest-cli.json
 ├── package.json
 ├── tsconfig.json
 └── README.md
+```
