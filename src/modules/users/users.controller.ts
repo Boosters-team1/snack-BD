@@ -1,20 +1,24 @@
 import { Controller, Get, Patch, Body, UseGuards } from '@nestjs/common';
-import { UsersService } from './users.service';
-import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
-import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import type { User } from '@prisma/client';
+import { UsersService } from './users.service.js';
+import { UpdatePasswordDto } from './dto/update-password.dto.js';
+import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard.js';
+import { CurrentUser } from '../../common/decorators/current-user.decorator.js';
 
 @Controller('users')
 @UseGuards(JwtAuthGuard)
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
+  // GET /api/users/me
   @Get('me')
-  getMe(@CurrentUser() user: any) {
-    return this.usersService.findMe(user);
+  getProfile(@CurrentUser() user: User) {
+    return this.usersService.getProfile(user);
   }
 
-  @Patch('me')
-  updateMe(@CurrentUser() user: any, @Body() body: any) {
-    return this.usersService.updateMe(user, body);
+  // PATCH /api/users/me/password
+  @Patch('me/password')
+  updatePassword(@CurrentUser() user: User, @Body() dto: UpdatePasswordDto) {
+    return this.usersService.updatePassword(user, dto);
   }
 }
