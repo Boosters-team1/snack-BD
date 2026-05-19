@@ -1,9 +1,9 @@
 import { Controller, Get, Patch, Body, UseGuards } from '@nestjs/common';
 import type { User } from '@prisma/client';
-import { UsersService } from './users.service.js';
-import { UpdatePasswordDto } from './dto/update-password.dto.js';
-import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard.js';
-import { CurrentUser } from '../../common/decorators/current-user.decorator.js';
+import { UsersService } from './users.service';
+import { UpdatePasswordDto } from './dto/update-password.dto';
+import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
+import { CurrentUser } from '../../common/decorators/current-user.decorator';
 
 @Controller('users')
 @UseGuards(JwtAuthGuard)
