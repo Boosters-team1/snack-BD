@@ -13,11 +13,11 @@ import {
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import type { User } from '@prisma/client';
-import { ModalsService } from './modals.service.js';
-import { CreateProductModalDto } from './dto/modal.dto.js';
-import { multerConfig } from '../../config/multer.config.js';
-import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard.js';
-import { CurrentUser } from '../../common/decorators/current-user.decorator.js';
+import { ModalsService } from './modals.service';
+import { CreateProductModalDto } from './dto/modal.dto';
+import { multerConfig } from '@config/multer.config';
+import { JwtAuthGuard } from '@common/guards/jwt-auth.guard';
+import { CurrentUser } from '@common/decorators/current-user.decorator';
 
 @Controller('modals')
 @UseGuards(JwtAuthGuard)
