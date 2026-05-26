@@ -4,17 +4,17 @@ import type { User } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { UpdatePasswordDto } from './dto/update-password.dto';
 
+type JwtUser = Omit<User, 'passwordHash'>;
+
 @Injectable()
 export class UsersService {
   constructor(private readonly prisma: PrismaService) {}
 
-  getProfile(user: User) {
-    const { passwordHash, ...profile } = user;
-    void passwordHash;
-    return profile;
+  getProfile(user: JwtUser) {
+    return user;
   }
 
-  async updatePassword(user: User, dto: UpdatePasswordDto) {
+  async updatePassword(user: JwtUser, dto: UpdatePasswordDto) {
     if (dto.password !== dto.passwordConfirm) {
       throw new BadRequestException('비밀번호가 일치하지 않습니다.');
     }

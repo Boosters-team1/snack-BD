@@ -5,6 +5,8 @@ import { UpdatePasswordDto } from './dto/update-password.dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 
+type JwtUser = Omit<User, 'passwordHash'>;
+
 @Controller('users')
 @UseGuards(JwtAuthGuard)
 export class UsersController {
@@ -12,13 +14,13 @@ export class UsersController {
 
   // GET /api/users/me
   @Get('me')
-  getProfile(@CurrentUser() user: User) {
+  getProfile(@CurrentUser() user: JwtUser) {
     return this.usersService.getProfile(user);
   }
 
   // PATCH /api/users/me/password
   @Patch('me/password')
-  updatePassword(@CurrentUser() user: User, @Body() dto: UpdatePasswordDto) {
+  updatePassword(@CurrentUser() user: JwtUser, @Body() dto: UpdatePasswordDto) {
     return this.usersService.updatePassword(user, dto);
   }
 }
