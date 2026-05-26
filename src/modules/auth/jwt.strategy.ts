@@ -25,6 +25,8 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
         name: true,
         companyName: true,
         role: true,
+        createdAt: true,
+        updatedAt: true,
       },
     });
     if (!user) throw new UnauthorizedException();
