@@ -1,20 +1,19 @@
 import { Injectable, BadRequestException } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
-import type { User } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { UpdatePasswordDto } from './dto/update-password.dto';
+import type { JwtUser } from '../../common/types/jwt-user.type';
 
 @Injectable()
 export class UsersService {
   constructor(private readonly prisma: PrismaService) {}
 
-  getProfile(user: User) {
-    const { passwordHash, ...profile } = user;
-    void passwordHash;
-    return profile;
+  // 불필요한 비구조화 제거 — JwtUser 타입이 이미 passwordHash 없음
+  getProfile(user: JwtUser) {
+    return user;
   }
 
-  async updatePassword(user: User, dto: UpdatePasswordDto) {
+  async updatePassword(user: JwtUser, dto: UpdatePasswordDto) {
     if (dto.password !== dto.passwordConfirm) {
       throw new BadRequestException('비밀번호가 일치하지 않습니다.');
     }
