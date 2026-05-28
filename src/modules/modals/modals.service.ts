@@ -3,11 +3,11 @@ import {
   NotFoundException,
   ForbiddenException,
 } from '@nestjs/common';
-import fs from 'fs';
-import path from 'path';
+import * as fs from 'fs';
+import * as path from 'path';
 import type { User } from '@prisma/client';
-import { PrismaService } from '../../prisma/prisma.service.js';
-import { CreateProductModalDto } from './dto/modal.dto.js';
+import { PrismaService } from '../../prisma/prisma.service';
+import { CreateProductModalDto } from './dto/modal.dto';
 
 @Injectable()
 export class ModalsService {
