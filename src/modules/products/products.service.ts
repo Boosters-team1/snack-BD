@@ -8,8 +8,8 @@ export class ProductsService {
   async findAll(query: any) {
     const { categoryId, sort, page = 1, limit = 8 } = query;
 
-    let orderBy: any = { createAt: 'desc' };
-    if (sort === '최신순') orderBy = { createAt: 'desc' };
+    let orderBy: any = { createdAt: 'desc' };
+    if (sort === '최신순') orderBy = { createdAt: 'desc' };
     if (sort === '판매순') orderBy = { purchaseCount: 'desc' };
     if (sort === '낮은가격순') orderBy = { price: 'asc' };
     if (sort === '높은가격순') orderBy = { price: 'desc' };

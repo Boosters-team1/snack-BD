@@ -1,8 +1,8 @@
 import { BadRequestException } from '@nestjs/common';
 import { diskStorage } from 'multer';
 import { extname } from 'path';
-import fs from 'fs';
-import type { MulterOptions } from '@nestjs/platform-express/multer/interfaces/multer-options.interface.js';
+import * as fs from 'fs';
+import type { MulterOptions } from '@nestjs/platform-express/multer/interfaces/multer-options.interface';
 
 const uploadDir = './public/uploads';
 if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
