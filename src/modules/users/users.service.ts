@@ -4,8 +4,6 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { UpdatePasswordDto } from './dto/update-password.dto';
 import type { JwtUser } from '../../common/types/jwt-user.type';
 
-type JwtUser = Omit<User, 'passwordHash'>;
-
 @Injectable()
 export class UsersService {
   constructor(private readonly prisma: PrismaService) {}

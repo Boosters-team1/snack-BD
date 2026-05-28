@@ -5,8 +5,6 @@ import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import type { JwtUser } from '../../common/types/jwt-user.type';
 
-type JwtUser = Omit<User, 'passwordHash'>;
-
 @Controller('users')
 @UseGuards(JwtAuthGuard)
 export class UsersController {
