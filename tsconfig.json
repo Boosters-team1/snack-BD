@@ -16,13 +16,13 @@
     "incremental": true,
     "skipLibCheck": true,
     "strictNullChecks": true,
-    "forceConsistentCasingInFileNames": true,
     "noImplicitAny": false,
     "strictBindCallApply": false,
     "noFallthroughCasesInSwitch": false,
+    "forceConsistentCasingInFileNames": true,
     "paths": {
-      "@config/*":  ["src/config/*"],
-      "@common/*":  ["src/common/*"],
+      "@config/*": ["src/config/*"],
+      "@common/*": ["src/common/*"],
       "@modules/*": ["src/modules/*"]
     }
   }
