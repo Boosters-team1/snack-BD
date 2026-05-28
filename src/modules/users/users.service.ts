@@ -1,10 +1,8 @@
 import { Injectable, BadRequestException } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
-import type { User } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { UpdatePasswordDto } from './dto/update-password.dto';
-
-type JwtUser = Omit<User, 'passwordHash'>;
+import type { JwtUser } from '../../common/types/jwt-user.type';
 
 @Injectable()
 export class UsersService {
