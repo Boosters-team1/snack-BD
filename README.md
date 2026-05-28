@@ -25,7 +25,24 @@
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
-## Project setup
+## 🛠 기술 스택
+
+- **백엔드**: NestJS + Prisma + PostgreSQL
+- **프론트**: React (TBD)
+- **배포**: Railway (TBD)
+
+## 👥 팀 구성
+
+| 이름 | 역할 | 담당 모듈 |
+|------|------|-----------|
+| 박도담 | 풀스택 | auth |
+| 정서린 | 풀스택 | products, categories |
+| 오동철 | 풀스택 | users |
+
+## 📦 레포 구조
+
+- [snack-backend](https://github.com/Boosters-team1/snack-BD)
+- [snack-frontend](https://github.com/Boosters-team1/snack-FD)
 
 ```bash
 $ pnpm install
