@@ -20,7 +20,7 @@ export class UsersService {
     const passwordHash: string = await bcrypt.hash(dto.password, 10);
 
     await this.prisma.user.update({
-      where: { id: user.id },
+      where: { email: user.email },
       data: { passwordHash },
     });
 
