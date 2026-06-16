@@ -1,0 +1,15 @@
+---
+description: Next.js 웹 앱 규칙 (apps/web)
+globs: apps/web/**/*
+alwaysApply: false
+---
+
+# Web (@snack/web)
+
+- App Router; 라우트 그룹 `(shop)`, `(admin)`, `(auth)`, `(community)`, `(account)`
+- 스타일: Vanilla Extract (`*.css.ts`) — Tailwind 사용 안 함
+- API: `getApiBaseUrl()` + `@/lib/api/fetchClient.api`의 `cookieFetch`
+- 새 엔드포인트: `src/lib/api/<name>.api.ts`
+- 폼: `src/lib/schemas/`의 zod 스키마, react-hook-form
+- 인증 경로 변경 전 `src/lib/auth/authPaths.ts` 확인
+- `NEXT_PUBLIC_*`는 빌드 시점 값 — env 변경 후 재배포 필요

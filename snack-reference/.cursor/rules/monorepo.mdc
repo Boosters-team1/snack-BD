@@ -1,0 +1,13 @@
+---
+description: Snack 모노레포 공통 규칙
+alwaysApply: true
+---
+
+# Snack monorepo
+
+- Node 24.14.0, pnpm 9.x — 한 앱만 다룰 때가 아니면 레포 루트에서 명령 실행
+- diff 범위 최소화; 수정한 앱의 기존 패턴 따르기
+- 시크릿 커밋 금지 (`apps/*/env/.env.production`, 실제 키가 들어간 `.env`)
+- 인증은 httpOnly 쿠키 — 명시적 요청 없이 localStorage JWT로 바꾸지 않기
+- 배포 맥락: `AGENTS.md`, `docs/DEPLOY-RENDER.md`, `docs/DEPLOY-EC2.md` 참고
+- **코드 변경 마무리(필수 마지막 단계):** `pnpm typecheck` 후 `pnpm lint` 실행; 수정 파일의 오류 모두 해결. IDE Problems도 `read_lints`로 확인. lint 통과 전에 작업 종료하지 않기 (`docs/CODE-QUALITY.md`).

@@ -1,0 +1,19 @@
+[Unit]
+Description=Snack Next.js Web
+After=network.target snack-api.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/snack/apps/web
+Environment=NODE_ENV=production
+Environment=PORT=3000
+# JWT_SECRET and NEXT_PUBLIC_* must be set at build time if not in env file:
+# EnvironmentFile=/opt/snack/apps/web/env/.env.production
+# nvm/pnpm PATH: adjust or use `which pnpm` after login
+ExecStart=/bin/bash -lc 'cd /opt/snack/apps/web && pnpm start'
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

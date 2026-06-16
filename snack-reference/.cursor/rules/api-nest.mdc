@@ -1,0 +1,16 @@
+---
+description: NestJS API 및 Prisma 규칙 (apps/api)
+globs: apps/api/**/*
+alwaysApply: false
+---
+
+# API (@snack/api)
+
+- NestJS 모듈은 `src/<feature>/` 아래, DTO는 `class-validator`, `whitelist` 사용
+- 보호 라우트: `JwtCookieGuard`; 역할 검사는 admin/super-admin guard
+- 쿠키: `auth-cookies.util.ts` — `COOKIE_DOMAIN`, `COOKIE_SAMESITE` env 준수
+- Prisma: 스키마 `prisma/schema.prisma`; `pnpm prisma:migrate` / `prisma:deploy`
+- env는 `main.ts`에서 `env/.env.development` 또는 `env/.env.production` 로드
+- 기본 포트 4000 (`PORT` env)
+- 운영: `CORS_ORIGINS`, `FRONTEND_URL`, `COOKIE_DOMAIN`는 env로만 (사이트 URL 하드코딩 금지)
+- **수정 후 마지막 단계(필수):** `pnpm --filter @snack/api run typecheck && pnpm --filter @snack/api run lint` — 실패 시 수정 후 응답; `apps/api` 수정 파일에 `read_lints` (`docs/CODE-QUALITY.md`)
