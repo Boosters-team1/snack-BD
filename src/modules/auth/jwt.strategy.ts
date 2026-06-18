@@ -22,6 +22,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       select: {
         email: true,
         companyName: true,
+        name: true,
         role: true,
         createdAt: true,
         updatedAt: true,

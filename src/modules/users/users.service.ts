@@ -16,10 +16,11 @@ export class UsersService {
   async updateProfile(user: JwtUser, dto: UpdateProfileDto) {
     const updated = await this.prisma.user.update({
       where: { email: user.email },
-      data: { companyName: dto.companyName },
+      data: { companyName: dto.companyName, name: dto.name },
       select: {
         email: true,
         companyName: true,
+        name: true,
         role: true,
         createdAt: true,
         updatedAt: true,
