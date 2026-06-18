@@ -1,6 +1,7 @@
 import { Controller, Get, Patch, Body, UseGuards } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { UpdatePasswordDto } from './dto/update-password.dto';
+import { UpdateProfileDto } from './dto/update-profile.dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import type { JwtUser } from '../../common/types/jwt-user.type';
@@ -14,6 +15,12 @@ export class UsersController {
   @Get('me')
   getProfile(@CurrentUser() user: JwtUser) {
     return this.usersService.getProfile(user);
+  }
+
+  // PATCH /api/users/me
+  @Patch('me')
+  updateProfile(@CurrentUser() user: JwtUser, @Body() dto: UpdateProfileDto) {
+    return this.usersService.updateProfile(user, dto);
   }
 
   // PATCH /api/users/me/password
