@@ -5,16 +5,16 @@ import {
 } from '@nestjs/common';
 import * as fs from 'fs';
 import * as path from 'path';
-import type { User } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { CreateProductModalDto, UpdateProductModalDto } from './dto/modal.dto';
+import type { JwtUser } from '../../common/types/jwt-user.type';
 
 @Injectable()
 export class ModalsService {
   constructor(private readonly prisma: PrismaService) {}
 
   async createProduct(
-    user: User,
+    user: JwtUser,
     dto: CreateProductModalDto,
     file?: Express.Multer.File,
   ) {
@@ -34,14 +34,14 @@ export class ModalsService {
         externalUrl: dto.productLink ?? null,
         imageUrl,
         categoryId: dto.categoryId,
-        createdByUserId: user.id,
+        createdByUserEmail: user.email,
       },
       include: { category: true },
     });
   }
 
   async updateProduct(
-    user: User,
+    user: JwtUser,
     id: number,
     dto: UpdateProductModalDto,
     file?: Express.Multer.File,
@@ -49,7 +49,7 @@ export class ModalsService {
     const product = await this.prisma.product.findUnique({ where: { id } });
     if (!product) throw new NotFoundException('상품을 찾을 수 없습니다.');
 
-    if (product.createdByUserId !== user.id) {
+    if (product.createdByUserEmail !== user.email) {
       throw new ForbiddenException('본인이 등록한 상품만 수정할 수 있습니다.');
     }
 
@@ -76,11 +76,11 @@ export class ModalsService {
     });
   }
 
-  async removeProduct(user: User, id: number) {
+  async removeProduct(user: JwtUser, id: number) {
     const product = await this.prisma.product.findUnique({ where: { id } });
     if (!product) throw new NotFoundException('상품을 찾을 수 없습니다.');
 
-    if (product.createdByUserId !== user.id) {
+    if (product.createdByUserEmail !== user.email) {
       throw new ForbiddenException('본인이 등록한 상품만 삭제할 수 있습니다.');
     }
 
