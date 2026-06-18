@@ -1,6 +1,7 @@
 import {
   Controller,
   Post,
+  Patch,
   Delete,
   Param,
   Body,
@@ -13,7 +14,7 @@ import {
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ModalsService } from './modals.service';
-import { CreateProductModalDto } from './dto/modal.dto';
+import { CreateProductModalDto, UpdateProductModalDto } from './dto/modal.dto';
 import { multerConfig } from '@config/multer.config';
 import { JwtAuthGuard } from '@common/guards/jwt-auth.guard';
 import { CurrentUser } from '@common/decorators/current-user.decorator';
@@ -33,6 +34,18 @@ export class ModalsController {
     @UploadedFile() file?: Express.Multer.File,
   ) {
     return this.modalsService.createProduct(user, dto, file);
+  }
+
+  // PATCH /api/modals/products/:id
+  @Patch('products/:id')
+  @UseInterceptors(FileInterceptor('image', multerConfig))
+  updateProduct(
+    @CurrentUser() user: JwtUser,
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: UpdateProductModalDto,
+    @UploadedFile() file?: Express.Multer.File,
+  ) {
+    return this.modalsService.updateProduct(user, id, dto, file);
   }
 
   // DELETE /api/modals/products/:id
