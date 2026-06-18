@@ -9,11 +9,9 @@ datasource db {
 }
 
 model User {
-  id           BigInt    @id @default(autoincrement())
-  email        String    @unique
+  email        String    @id
   passwordHash String    @map("password_hash")
-  name         String
-  companyName  String    @map("company_name")
+  companyName  String?   @map("company_name")
   role         String    @default("seller")
   createdAt    DateTime  @default(now()) @map("created_at")
   updatedAt    DateTime  @updatedAt @map("updated_at")
@@ -37,20 +35,20 @@ model Category {
 }
 
 model Product {
-  id              BigInt    @id @default(autoincrement())
-  categoryId      BigInt    @map("category_id")
-  createdByUserId BigInt    @map("created_by_user_id")
-  name            String
-  price           Int
-  imageUrl        String?   @map("image_url")
-  externalUrl     String?   @map("external_url")
-  purchaseCount   Int       @default(0) @map("purchase_count")
-  status          String    @default("active")
-  createdAt       DateTime  @default(now()) @map("created_at")
-  updatedAt       DateTime  @updatedAt @map("updated_at")
+  id                 BigInt    @id @default(autoincrement())
+  categoryId         BigInt    @map("category_id")
+  createdByUserEmail String    @map("created_by_user_email")
+  name               String
+  price              Int
+  imageUrl           String?   @map("image_url")
+  externalUrl        String?   @map("external_url")
+  purchaseCount      Int       @default(0) @map("purchase_count")
+  status             String    @default("active")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
 
   category        Category  @relation(fields: [categoryId], references: [id])
-  createdByUser   User      @relation(fields: [createdByUserId], references: [id])
+  createdByUser   User      @relation(fields: [createdByUserEmail], references: [email])
 
   @@map("products")
 }

@@ -1,0 +1,13 @@
+---
+description: Auth, cookies, middleware, and API client patterns
+globs: apps/web/src/middleware.ts,apps/web/src/lib/auth/**,apps/web/src/lib/api/**,apps/web/src/providers/AuthProvider.tsx,apps/api/src/auth/**
+alwaysApply: false
+---
+
+# Auth & cookies
+
+- Login sets httpOnly `accessToken` + `refreshToken` on API; browser must see cookies on **Web host** in onrender mode (`/api` proxy)
+- Web middleware: cookie required on `requiresAuth` paths; JWT verified with `JWT_SECRET` (same as API)
+- Client: `credentials: 'include'` via `cookieFetch`; 401 triggers refresh then `AuthProvider` session expiry
+- `shouldFetchAuthSession` is false on landing/login/signup only; shop routes need middleware cookie + client `/users/me`
+- Cross-host production without proxy breaks session — see `docs/DEPLOY-RENDER.md`

@@ -1,0 +1,32 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+:root {
+  --Background-Background-400: #fbf8f4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  height: 100%;
+  scrollbar-gutter: stable;
+  font-family:
+    'Pretendard',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  /** 시안 프레임 밖(초과 폭·여백)은 흰색 — 크림은 GeneralLayout inner에서만 */
+  background: #ffffff;
+  color: #111827;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}

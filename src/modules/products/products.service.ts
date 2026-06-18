@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 
 @Injectable()
@@ -22,9 +22,7 @@ export class ProductsService {
       orderBy,
       skip: (Number(page) - 1) * Number(limit),
       take: Number(limit),
-      include: {
-        category: true,
-      },
+      include: { category: true },
     });
 
     const total = await this.prisma.product.count({ where });
@@ -35,14 +33,10 @@ export class ProductsService {
   async findOne(id: string) {
     const product = await this.prisma.product.findUnique({
       where: { id: Number(id) },
-      include: {
-        category: true,
-      },
+      include: { category: true },
     });
 
-    if (!product) {
-      throw new Error('상품을 찾을 수 없습니다');
-    }
+    if (!product) throw new NotFoundException('상품을 찾을 수 없습니다.');
 
     return product;
   }

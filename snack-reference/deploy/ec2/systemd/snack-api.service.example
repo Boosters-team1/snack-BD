@@ -1,0 +1,19 @@
+[Unit]
+Description=Snack NestJS API
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/snack/apps/api
+Environment=NODE_ENV=production
+Environment=PORT=4000
+# Optional: load all vars from file instead of apps/api/env/.env.production
+# EnvironmentFile=/opt/snack/apps/api/env/.env.production
+# Use full path to node if not in systemd PATH (nvm: ~/.nvm/versions/node/v24.14.0/bin/node)
+ExecStart=/bin/bash -lc 'cd /opt/snack/apps/api && node dist/main.js'
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

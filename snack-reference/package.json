@@ -1,0 +1,26 @@
+{
+  "name": "snack",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": "24.14.0",
+    "pnpm": "^9.0.0"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "prod:build": "NODE_ENV=production turbo build",
+    "prod:migrate": "NODE_ENV=production pnpm --filter @snack/api run prisma:deploy",
+    "prod": "NODE_ENV=production pnpm --parallel --filter @snack/api --filter @snack/web run start",
+    "prod:all": "pnpm run prod:build && pnpm run prod",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "3.7.4",
+    "turbo": "2.9.12",
+    "typescript": "5.9.3"
+  }
+}

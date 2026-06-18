@@ -1,0 +1,88 @@
+# Render Blueprint — Node + pnpm 모노레포 (Docker 없음)
+# 적용: Dashboard → New → Blueprint → dolby527/snack-team1
+# 상세: docs/DEPLOY-RENDER.md
+
+databases:
+  - name: snack-db
+    databaseName: snack
+    user: snack
+    plan: free
+    region: singapore
+
+services:
+  - type: web
+    name: snack-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: .
+    buildCommand: >-
+      corepack enable &&
+      pnpm install --frozen-lockfile --prod=false &&
+      pnpm --filter @snack/api run build &&
+      cp -r apps/api/dist apps/api/render-dist
+    # Pre-Deploy가 Dashboard에서 잠기면 start에서 migrate (deploy는 멱등)
+    startCommand: >-
+      pnpm --filter @snack/api exec prisma migrate deploy &&
+      cd apps/api && node render-dist/main.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.14.0
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: snack-db
+          property: connectionString
+      - key: DIRECT_URL
+        fromDatabase:
+          name: snack-db
+          property: connectionString
+      - key: CORS_ORIGINS
+        fromService:
+          type: web
+          name: snack-web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: FRONTEND_URL
+        fromService:
+          type: web
+          name: snack-web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: COOKIE_DOMAIN
+        value: off
+      # Web `/api` 프록시로 same-origin — 기본 Lax. 커스텀 도메인 후 COOKIE_DOMAIN=.your-domain
+      - key: THROTTLE_AUTH_DISABLED
+        value: "true"
+      # Dashboard에서 추가: JWT_SECRET, JWT_ACCESS_SECRET, JWT_REFRESH_SECRET,
+      # AWS_*, SECRET_KEY, SMTP_*, GOOGLE_* (apps/api/env/.env.example 참고)
+
+  - type: web
+    name: snack-web
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: .
+    buildCommand: >-
+      corepack enable &&
+      pnpm install --frozen-lockfile --prod=false &&
+      pnpm --filter @snack/web run build
+    startCommand: cd apps/web && pnpm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 24.14.0
+      - key: NODE_ENV
+        value: production
+      # 브라우저는 Web 호스트 /api → rewrite로 snack-api (도메인 구매 없이 쿠키·middleware 동작)
+      - key: NEXT_PUBLIC_API_URL
+        value: /api
+      - key: API_URL
+        fromService:
+          type: web
+          name: snack-api
+          envVarKey: RENDER_EXTERNAL_URL
+      # Dashboard에서 추가: JWT_SECRET(API와 동일), NEXT_PUBLIC_CLIENT_KEY
+      # 커스텀 도메인 연결 후 Web 재빌드:
+      # NEXT_PUBLIC_API_URL=https://api.your-domain, API_URL=동일 (rewrite 미사용)
+      # API: COOKIE_DOMAIN=.your-domain, CORS_ORIGINS/FRONTEND_URL=https://your-domain

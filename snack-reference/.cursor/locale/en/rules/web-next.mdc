@@ -1,0 +1,15 @@
+---
+description: Next.js web app conventions (apps/web)
+globs: apps/web/**/*
+alwaysApply: false
+---
+
+# Web (@snack/web)
+
+- App Router; route groups `(shop)`, `(admin)`, `(auth)`, `(community)`, `(account)`
+- Styling: Vanilla Extract (`*.css.ts`) — not Tailwind
+- API: `getApiBaseUrl()` + `cookieFetch` from `@/lib/api/fetchClient.api`
+- New endpoints: `src/lib/api/<name>.api.ts`
+- Forms: zod schemas in `src/lib/schemas/`, react-hook-form
+- Auth paths: `src/lib/auth/authPaths.ts` before changing middleware or public routes
+- `NEXT_PUBLIC_*` is build-time — note redeploy after env changes

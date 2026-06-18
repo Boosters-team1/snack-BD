@@ -1,0 +1,16 @@
+---
+description: NestJS API and Prisma conventions (apps/api)
+globs: apps/api/**/*
+alwaysApply: false
+---
+
+# API (@snack/api)
+
+- NestJS modules under `src/<feature>/` with DTOs (`class-validator`, `whitelist`)
+- Protected routes: `JwtCookieGuard`; role checks via admin/super-admin guards
+- Cookies: `auth-cookies.util.ts` — respect `COOKIE_DOMAIN`, `COOKIE_SAMESITE` env
+- Prisma: schema in `prisma/schema.prisma`; `pnpm prisma:migrate` / `prisma:deploy`
+- Env loaded from `env/.env.development` or `env/.env.production` in `main.ts`
+- Default port 4000 (`PORT` env)
+- Production: `CORS_ORIGINS`, `FRONTEND_URL`, `COOKIE_DOMAIN` via env (no hardcoded site URL)
+- **Last step after every edit (mandatory):** `pnpm --filter @snack/api run typecheck && pnpm --filter @snack/api run lint` — fix failures before responding; run `read_lints` on touched `apps/api` files for IDE Problems (see `docs/CODE-QUALITY.md`)

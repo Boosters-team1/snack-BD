@@ -1,0 +1,13 @@
+---
+description: Snack monorepo-wide conventions
+alwaysApply: true
+---
+
+# Snack monorepo
+
+- Node 24.14.0, pnpm 9.x — run commands from repo root unless scoped to one app
+- Minimize diff scope; match existing patterns in the touched app
+- Never commit secrets (`apps/*/env/.env.production`, `.env` with real keys)
+- Auth uses httpOnly cookies — do not switch to localStorage JWT without explicit request
+- Deploy context: see `AGENTS.md`, `docs/DEPLOY-RENDER.md`, `docs/DEPLOY-EC2.md`
+- **Before finishing any code change (last step, mandatory):** run `pnpm typecheck` then `pnpm lint`; fix all errors in touched files. Also check IDE Problems (`read_lints`) on edited paths. Do not end the task without lint passing (see `docs/CODE-QUALITY.md`).
