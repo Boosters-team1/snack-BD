@@ -40,10 +40,4 @@ export class ProductsService {
 
     return product;
   }
-
-  async create(_user: any, _body: any) {}
-
-  async update(_id: string, _user: any, _body: any) {}
-
-  async remove(_id: string, _user: any) {}
 }
