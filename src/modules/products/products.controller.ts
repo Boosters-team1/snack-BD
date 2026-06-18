@@ -12,6 +12,7 @@ export class ProductsController {
 
   @Get()
   findAll(@Query() query: any) {
+    // console.log("=====>서버 findall");
     return this.productsService.findAll(query);
   }
 
