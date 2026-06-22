@@ -3,15 +3,17 @@ import {
   NotFoundException,
   ForbiddenException,
 } from '@nestjs/common';
-import * as fs from 'fs';
-import * as path from 'path';
 import { PrismaService } from '../../prisma/prisma.service';
+import { StorageService } from './storage.service';
 import { CreateProductModalDto, UpdateProductModalDto } from './dto/modal.dto';
 import type { JwtUser } from '../../common/types/jwt-user.type';
 
 @Injectable()
 export class ModalsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly storage: StorageService,
+  ) {}
 
   async createProduct(
     user: JwtUser,
@@ -24,7 +26,7 @@ export class ModalsService {
     if (!category) throw new NotFoundException('카테고리를 찾을 수 없습니다.');
 
     const imageUrl: string | null = file
-      ? `http://localhost:3001/uploads/${file.filename}`
+      ? await this.storage.upload(file)
       : null;
 
     return this.prisma.product.create({
@@ -55,12 +57,8 @@ export class ModalsService {
 
     let imageUrl = product.imageUrl;
     if (file) {
-      if (product.imageUrl) {
-        const filename: string = product.imageUrl.split('/uploads/')[1] ?? '';
-        const filePath: string = path.join('./public/uploads', filename);
-        if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
-      }
-      imageUrl = `http://localhost:3001/uploads/${file.filename}`;
+      await this.storage.remove(product.imageUrl);
+      imageUrl = await this.storage.upload(file);
     }
 
     return this.prisma.product.update({
@@ -84,11 +82,7 @@ export class ModalsService {
       throw new ForbiddenException('본인이 등록한 상품만 삭제할 수 있습니다.');
     }
 
-    if (product.imageUrl) {
-      const filename: string = product.imageUrl.split('/uploads/')[1] ?? '';
-      const filePath: string = path.join('./public/uploads', filename);
-      if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
-    }
+    await this.storage.remove(product.imageUrl);
 
     await this.prisma.product.delete({ where: { id } });
     return { message: '상품이 삭제되었습니다.', id };

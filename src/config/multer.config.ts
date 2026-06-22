@@ -1,20 +1,11 @@
 import { BadRequestException } from '@nestjs/common';
-import { diskStorage } from 'multer';
-import { extname } from 'path';
-import * as fs from 'fs';
+import { memoryStorage } from 'multer';
 import type { MulterOptions } from '@nestjs/platform-express/multer/interfaces/multer-options.interface';
 
-const uploadDir = './public/uploads';
-if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
-
+// 메모리 저장: 파일을 버퍼로 받아 Supabase Storage로 업로드한다.
+// (Render는 디스크가 휘발성이라 로컬 저장은 사용하지 않음)
 export const multerConfig: MulterOptions = {
-  storage: diskStorage({
-    destination: uploadDir,
-    filename: (_req, file: Express.Multer.File, cb) => {
-      const unique = `${Date.now()}-${Math.round(Math.random() * 1e9)}`;
-      cb(null, `${unique}${extname(file.originalname)}`);
-    },
-  }),
+  storage: memoryStorage(),
   fileFilter: (
     _req,
     file: Express.Multer.File,
