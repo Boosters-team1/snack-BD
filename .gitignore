@@ -1,0 +1,19 @@
+# dependencies
+node_modules
+
+# environment
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+
+# build
+dist
+
+# logs
+*.log
+
+# os
+.DS_Store
+*.png

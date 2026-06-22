@@ -1,0 +1,47 @@
+# Dependencies & package manager cache
+node_modules
+.pnpm-store/
+
+# Build / framework output
+.turbo
+.next
+out
+dist
+build
+*.tsbuildinfo
+.cache
+.parcel-cache
+
+# Environment & secrets (must not commit)
+.env
+.env.*
+.env.local
+.env.*.local
+!.env.example
+**/env/.env.development
+**/env/.env.production
+!**/env/.env.example
+
+# Logs & test output
+*.log
+logs/
+coverage/
+.nyc_output
+.eslintcache
+
+# OS & editors
+.DS_Store
+.idea/
+.vscode/
+# Cursor — track project skills/rules/agents; ignore local MCP secrets
+./cursor/*
+.cursor/mcp.json
+
+# Deploy / hosting CLI
+.vercel/
+.render/
+
+# Keys & certificates
+*.pem
+*.key
+*.p12

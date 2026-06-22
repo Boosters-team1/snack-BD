@@ -1,0 +1,13 @@
+---
+description: 인증, 쿠키, middleware, API 클라이언트 패턴
+globs: apps/web/src/middleware.ts,apps/web/src/lib/auth/**,apps/web/src/lib/api/**,apps/web/src/providers/AuthProvider.tsx,apps/api/src/auth/**
+alwaysApply: false
+---
+
+# Auth & cookies
+
+- 로그인 시 API가 httpOnly `accessToken` + `refreshToken` 설정; onrender 모드에서는 브라우저가 **Web 호스트**에서 쿠키를 봐야 함 (`/api` 프록시)
+- Web middleware: `requiresAuth` 경로는 쿠키 필수; JWT는 `JWT_SECRET`으로 검증 (API와 동일)
+- 클라이언트: `cookieFetch`로 `credentials: 'include'`; 401 시 refresh 후 `AuthProvider` 세션 만료 처리
+- `shouldFetchAuthSession`은 랜딩/login/signup만 false; 쇼핑 라우트는 middleware 쿠키 + 클라이언트 `/users/me` 필요
+- 프록시 없는 크로스 호스트 운영은 세션 깨짐 — `docs/DEPLOY-RENDER.md` 참고

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "example-disabled": {
+      "comment": "Copy to mcp.json and configure. Do not commit secrets.",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-example"],
+      "env": {}
+    }
+  }
+}

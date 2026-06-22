@@ -1,0 +1,21 @@
+{
+  "name": "snack-team",
+  "version": "1.0.0",
+  "description": "Snack monorepo — project skills, agents, and hooks (see docs/CURSOR-SETUP.md)",
+  "repository": "dolby527/snack-team1",
+  "skills": [
+    ".cursor/skills/snack",
+    ".cursor/skills/snack-deploy"
+  ],
+  "agents": [
+    ".cursor/agents/snack-explore.md",
+    ".cursor/agents/snack-api.md",
+    ".cursor/agents/snack-web.md",
+    ".cursor/agents/snack-deploy.md"
+  ],
+  "docs": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "docs/CURSOR-SETUP.md"
+  ]
+}
